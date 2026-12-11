@@ -35,8 +35,11 @@ export const NumberInputRoot = forwardRef<HTMLDivElement, NumberInputRootProps>(
     'pattern',
     'readOnly',
     'required',
+    'spinDelay',
+    'spinInterval',
     'spinOnPress',
     'step',
+    'stopSpinOnPointerLeave',
     'translations',
     'value',
   ])

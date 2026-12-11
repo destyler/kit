@@ -97,6 +97,17 @@ export interface RootProps {
    */
   required?: boolean
   /**
+   * Delay in milliseconds before the repeat interval starts.
+   * The initial press is immediate; the first repeat follows spinDelay + spinInterval.
+   * @default 300
+   */
+  spinDelay?: number
+  /**
+   * Interval in milliseconds between repeated changes.
+   * @default 50
+   */
+  spinInterval?: number
+  /**
    * Whether to spin the value when the increment/decrement button is pressed
    * @default true
    */
@@ -106,6 +117,11 @@ export interface RootProps {
    * @default 1
    */
   step?: number
+  /**
+   * Whether the pressed trigger stops repeating when the pointer leaves it.
+   * @default true
+   */
+  stopSpinOnPointerLeave?: boolean
   /**
    * Specifies the localized strings that identifies the accessibility elements and their states
    */

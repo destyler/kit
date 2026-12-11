@@ -27,6 +27,7 @@ const props = withDefaults(defineProps<NumberInputRootProps>(), {
   readOnly: undefined,
   required: undefined,
   spinOnPress: undefined,
+  stopSpinOnPointerLeave: undefined,
 } satisfies BooleanDefaults<RootProps>)
 
 const emits = defineEmits<NumberInputRootEmits>()

@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@solidjs/testing-library'
 import user from '@testing-library/user-event'
 import { createSignal } from 'solid-js'
 import { NumberInput, numberInputAnatomy } from '../'
+import { exerciseSpinPolicy } from '../../../../../../utils/test/number-input-spin-policy'
 import { expectExport, getExports, getParts } from '../../../setup-test'
 import { WithField } from '../examples/WithField'
 import { ComponentUnderTest } from './basic'
@@ -15,6 +16,12 @@ describe('numberInput', () => {
 
   it.each(getExports(numberInputAnatomy))('should export %s', async (part) => {
     expectExport(NumberInput, part)
+  })
+
+  it.each([undefined, true, false])('forwards spin timing and stop-on-leave=%s to Core', async (stopSpinOnPointerLeave) => {
+    const onValueChange = vi.fn()
+    render(() => <ComponentUnderTest value="5" spinDelay={600} spinInterval={100} stopSpinOnPointerLeave={stopSpinOnPointerLeave} onValueChange={onValueChange} />)
+    await exerciseSpinPolicy(onValueChange, stopSpinOnPointerLeave !== false)
   })
 
   it('should handle wheel event when allowMouseWheel is true', async () => {

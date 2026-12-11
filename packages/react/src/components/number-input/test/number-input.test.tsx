@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { page, userEvent } from 'vitest/browser'
 import { getExports, getParts } from '../../../../../../utils/test'
+import { exerciseSpinPolicy } from '../../../../../../utils/test/number-input-spin-policy'
 import { Basic } from '../examples/Basic'
 import { WithField } from '../examples/WithField'
 import { NumberInput, numberInputAnatomy } from '../index'
@@ -14,6 +15,12 @@ describe('[number-input] component', () => {
 
   it.each(getExports(numberInputAnatomy))('should export %s', async (part) => {
     expect(NumberInput).toHaveProperty(part, expect.anything())
+  })
+
+  it.each([undefined, true, false])('forwards spin timing and stop-on-leave=%s to Core', async (stopSpinOnPointerLeave) => {
+    const onValueChange = vi.fn()
+    await render(<Basic value="5" spinDelay={600} spinInterval={100} stopSpinOnPointerLeave={stopSpinOnPointerLeave} onValueChange={onValueChange} />)
+    await exerciseSpinPolicy(onValueChange, stopSpinOnPointerLeave !== false)
   })
 
   it('should handle wheel event when allowMouseWheel is true', async () => {

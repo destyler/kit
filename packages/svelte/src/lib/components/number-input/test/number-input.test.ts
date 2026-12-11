@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-svelte'
 import { userEvent } from 'vitest/browser'
+import { exerciseSpinPolicy } from '../../../../../../../utils/test/number-input-spin-policy'
 import Basic from '../examples/Basic.svelte'
 import Formatted from '../examples/Formatted.svelte'
 import FormUsage from '../examples/FormUsage.svelte'
@@ -26,6 +27,12 @@ describe('[number-input] component', () => {
   it.each<[string]>(numberInputAnatomy.keys().map((part: string) => [part] as [string]))('exports %s', (part) => {
     const exportName = `${part.charAt(0).toUpperCase()}${part.slice(1)}`
     expect(componentExports[exportName], `NumberInput.${exportName}`).toBeDefined()
+  })
+
+  it.each([undefined, true, false])('forwards spin timing and stop-on-leave=%s to Core', async (stopSpinOnPointerLeave) => {
+    const onValueChange = vi.fn()
+    await render(Basic, { props: { value: '5', spinDelay: 600, spinInterval: 100, stopSpinOnPointerLeave, onValueChange } })
+    await exerciseSpinPolicy(onValueChange, stopSpinOnPointerLeave !== false)
   })
 
   it('increments by the configured step', async () => {
