@@ -316,8 +316,24 @@ describe('published examples remain interactive', () => {
     const input = container.querySelector('input')!
     expect(input.value).toBe('1.00')
     const increment = container.querySelector<HTMLButtonElement>('[data-part="increment-trigger"]')!
-    increment.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0, pointerType: 'mouse' }))
-    increment.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, button: 0, pointerType: 'mouse' }))
+    const pointer = (type: 'pointerdown' | 'pointerup', isPrimary: boolean) =>
+      increment.dispatchEvent(new PointerEvent(type, {
+        bubbles: true,
+        cancelable: true,
+        button: 0,
+        buttons: type === 'pointerdown' ? 1 : 0,
+        pointerType: 'mouse',
+        pointerId: isPrimary ? 1 : 2,
+        isPrimary,
+      }))
+    // The core ignores secondary pointers. Synthetic PointerEvent defaults
+    // isPrimary to false, unlike an ordinary primary mouse press.
+    pointer('pointerdown', false)
+    pointer('pointerup', false)
+    await flush()
+    expect(input.value).toBe('1.00')
+    pointer('pointerdown', true)
+    pointer('pointerup', true)
     await flush()
     expect(input.value).toBe('2.00')
   })

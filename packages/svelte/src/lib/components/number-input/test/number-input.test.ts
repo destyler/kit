@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest'
 import { describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-svelte'
 import { userEvent } from 'vitest/browser'
@@ -16,6 +17,49 @@ import { NumberInput, numberInputAnatomy } from '../index'
 
 const componentExports = NumberInput as unknown as Record<string, unknown>
 
+async function exerciseSpinPolicy(onValueChange: Mock, stopOnLeave: boolean) {
+  const root = document.querySelector<HTMLElement>('[data-scope="number-input"][data-part="root"]')!
+  const trigger = root.querySelector<HTMLButtonElement>('[data-part="increment-trigger"]')!
+  // These options are machine props, not DOM attributes.
+  for (const name of ['spinDelay', 'spinInterval', 'stopSpinOnPointerLeave'])
+    expect(root.hasAttribute(name)).toBe(false)
+
+  const outside = document.createElement('div')
+  document.body.append(outside)
+  const pointer = (target: EventTarget, type: string) => target.dispatchEvent(new PointerEvent(type, {
+    button: 0,
+    buttons: type === 'pointerdown' ? 1 : 0,
+    pointerId: 1,
+    pointerType: 'mouse',
+    isPrimary: true,
+    relatedTarget: type === 'pointerleave' ? outside : null,
+    bubbles: type !== 'pointerleave',
+    cancelable: true,
+  }))
+  const values = () => onValueChange.mock.calls.map(([details]) => details.value)
+  vi.useFakeTimers()
+  try {
+    pointer(trigger, 'pointerdown')
+    await Promise.resolve()
+    expect(values()).toEqual(['6'])
+    pointer(trigger, 'pointerleave')
+    await vi.advanceTimersByTimeAsync(699)
+    expect(values()).toEqual(['6'])
+    await vi.advanceTimersByTimeAsync(1)
+    expect(values()).toEqual(stopOnLeave ? ['6'] : ['6', '6'])
+    await vi.advanceTimersByTimeAsync(100)
+    expect(values()).toEqual(stopOnLeave ? ['6'] : ['6', '6', '6'])
+    pointer(outside, 'pointerup')
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(values()).toEqual(stopOnLeave ? ['6'] : ['6', '6', '6'])
+  }
+  finally {
+    pointer(outside, 'pointerup')
+    vi.useRealTimers()
+    outside.remove()
+  }
+}
+
 describe('[number-input] component', () => {
   it.each<[string]>(numberInputAnatomy.keys().map((part: string) => [part] as [string]))('renders part %s', async (part) => {
     await render(Basic)
@@ -26,6 +70,12 @@ describe('[number-input] component', () => {
   it.each<[string]>(numberInputAnatomy.keys().map((part: string) => [part] as [string]))('exports %s', (part) => {
     const exportName = `${part.charAt(0).toUpperCase()}${part.slice(1)}`
     expect(componentExports[exportName], `NumberInput.${exportName}`).toBeDefined()
+  })
+
+  it.each([undefined, true, false])('forwards spin timing and stop-on-leave=%s to Core', async (stopSpinOnPointerLeave) => {
+    const onValueChange = vi.fn()
+    await render(Basic, { props: { value: '5', spinDelay: 600, spinInterval: 100, stopSpinOnPointerLeave, onValueChange } })
+    await exerciseSpinPolicy(onValueChange, stopSpinOnPointerLeave !== false)
   })
 
   it('increments by the configured step', async () => {

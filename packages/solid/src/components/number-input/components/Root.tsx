@@ -34,8 +34,11 @@ export function NumberInputRoot(props: NumberInputRootProps) {
     'pattern',
     'readOnly',
     'required',
+    'spinDelay',
+    'spinInterval',
     'spinOnPress',
     'step',
+    'stopSpinOnPointerLeave',
     'translations',
     'value',
   ])

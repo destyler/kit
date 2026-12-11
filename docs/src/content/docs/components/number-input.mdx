@@ -96,6 +96,24 @@ export default function Basic() {
 ```
 </FrameworkContent>
 
+## Long press behavior
+
+The increment and decrement triggers change the value immediately on press.
+By default, the first repeated change occurs after 350 ms (a 300 ms
+`spinDelay` plus a 50 ms `spinInterval`). Leaving the pressed trigger stops
+the repeat. Set `spinOnPress` to `false` for a single step only.
+
+For custom repeat timing, pass `spinDelay`, `spinInterval`, and
+`stopSpinOnPointerLeave` to `NumberInput.Root`. For example, a 600 ms delay
+and 100 ms interval produce the first repeat at 700 ms. With
+`stopSpinOnPointerLeave` set to `false`, the repeat continues outside the
+trigger until the original pointer is released or canceled.
+
+For React, Solid, and Svelte, add `spinDelay={600}`, `spinInterval={100}`,
+and `stopSpinOnPointerLeave={false}` to the root in the anatomy example above.
+For Vue, use `:spin-delay="600"`, `:spin-interval="100"`, and
+`:stop-spin-on-pointer-leave="false"`.
+
 ## Examples
 
 ### Basic
