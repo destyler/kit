@@ -109,37 +109,10 @@ and 100 ms interval produce the first repeat at 700 ms. With
 `stopSpinOnPointerLeave` set to `false`, the repeat continues outside the
 trigger until the original pointer is released or canceled.
 
-<FrameworkContent fw="vue">
-```vue
-<NumberInput.Root :spin-delay="600" :spin-interval="100" :stop-spin-on-pointer-leave="false">
-  <!-- Number Input parts -->
-</NumberInput.Root>
-```
-</FrameworkContent>
-
-<FrameworkContent fw="react">
-```tsx
-<NumberInput.Root spinDelay={600} spinInterval={100} stopSpinOnPointerLeave={false}>
-  {/* Number Input parts */}
-</NumberInput.Root>
-```
-</FrameworkContent>
-
-<FrameworkContent fw="solid">
-```tsx
-<NumberInput.Root spinDelay={600} spinInterval={100} stopSpinOnPointerLeave={false}>
-  {/* Number Input parts */}
-</NumberInput.Root>
-```
-</FrameworkContent>
-
-<FrameworkContent fw="svelte">
-```svelte
-<NumberInput.Root spinDelay={600} spinInterval={100} stopSpinOnPointerLeave={false}>
-  <!-- Number Input parts -->
-</NumberInput.Root>
-```
-</FrameworkContent>
+For React, Solid, and Svelte, add `spinDelay={600}`, `spinInterval={100}`,
+and `stopSpinOnPointerLeave={false}` to the root in the anatomy example above.
+For Vue, use `:spin-delay="600"`, `:spin-interval="100"`, and
+`:stop-spin-on-pointer-leave="false"`.
 
 ## Examples
 
