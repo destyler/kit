@@ -24,7 +24,7 @@ catalogs:
     '@astrojs/svelte': ^9.0.1
     '@astrojs/starlight': ^0.42.6
     '@astrojs/vue': ^7.0.3
-    '@destyler/docs': ^0.3.8
+    '@destyler/docs': ^0.3.9
     astro: ^7.3.8
     shiki: ^4.5.0
     tsx: ^4.23.15
@@ -58,64 +58,64 @@ catalogs:
     plop: ^4.0.5
     taze: ^21.3.0
   prod:
-    '@destyler/anatomy': ^0.3.8
-    '@destyler/aspect-ratio': ^0.3.8
-    '@destyler/auto-resize': ^0.3.8
-    '@destyler/breadcrumbs': ^0.3.8
-    '@destyler/calendar': ^0.3.8
-    '@destyler/carousel': ^0.3.8
-    '@destyler/checkbox': ^0.3.8
-    '@destyler/clipboard': ^0.3.8
-    '@destyler/collapse': ^0.3.8
-    '@destyler/collapsible': ^0.3.8
-    '@destyler/collection': ^0.3.8
-    '@destyler/color-picker': ^0.3.8
-    '@destyler/combobox': ^0.3.8
-    '@destyler/dialog': ^0.3.8
-    '@destyler/dom': ^0.3.8
-    '@destyler/dynamic': ^0.3.8
-    '@destyler/edit': ^0.3.8
-    '@destyler/file-upload': ^0.3.8
-    '@destyler/floating-panel': ^0.3.8
-    '@destyler/focus-trap': ^0.3.8
-    '@destyler/highlight-text': ^0.3.8
-    '@destyler/hover-card': ^0.3.8
-    '@destyler/i18n': ^0.3.8
-    '@destyler/image': ^0.3.8
-    '@destyler/label': ^0.3.8
-    '@destyler/menu': ^0.3.8
-    '@destyler/navigation-menu': ^0.3.8
-    '@destyler/number-input': ^0.3.8
-    '@destyler/otp-input': ^0.3.8
-    '@destyler/pagination': ^0.3.8
-    '@destyler/popover': ^0.3.8
-    '@destyler/presence': ^0.3.8
-    '@destyler/progress': ^0.3.8
-    '@destyler/qr-code': ^0.3.8
-    '@destyler/radio': ^0.3.8
-    '@destyler/react': ^0.3.8
-    '@destyler/scroll-area': ^0.3.8
-    '@destyler/select': ^0.3.8
-    '@destyler/separator': ^0.3.8
-    '@destyler/signature': ^0.3.8
-    '@destyler/slider': ^0.3.8
-    '@destyler/splitter': ^0.3.8
-    '@destyler/steps': ^0.3.8
-    '@destyler/store': ^0.3.8
-    '@destyler/solid': ^0.3.8
-    '@destyler/svelte': ^0.3.8
-    '@destyler/switch': ^0.3.8
-    '@destyler/tabs': ^0.3.8
-    '@destyler/timer': ^0.3.8
-    '@destyler/toast': ^0.3.8
-    '@destyler/toggle': ^0.3.8
-    '@destyler/tooltip': ^0.3.8
-    '@destyler/tour': ^0.3.8
-    '@destyler/tree': ^0.3.8
-    '@destyler/types': ^0.3.8
-    '@destyler/utils': ^0.3.8
-    '@destyler/vue': ^0.3.8
-    '@destyler/xstate': ^0.3.8
+    '@destyler/anatomy': ^0.3.9
+    '@destyler/aspect-ratio': ^0.3.9
+    '@destyler/auto-resize': ^0.3.9
+    '@destyler/breadcrumbs': ^0.3.9
+    '@destyler/calendar': ^0.3.9
+    '@destyler/carousel': ^0.3.9
+    '@destyler/checkbox': ^0.3.9
+    '@destyler/clipboard': ^0.3.9
+    '@destyler/collapse': ^0.3.9
+    '@destyler/collapsible': ^0.3.9
+    '@destyler/collection': ^0.3.9
+    '@destyler/color-picker': ^0.3.9
+    '@destyler/combobox': ^0.3.9
+    '@destyler/dialog': ^0.3.9
+    '@destyler/dom': ^0.3.9
+    '@destyler/dynamic': ^0.3.9
+    '@destyler/edit': ^0.3.9
+    '@destyler/file-upload': ^0.3.9
+    '@destyler/floating-panel': ^0.3.9
+    '@destyler/focus-trap': ^0.3.9
+    '@destyler/highlight-text': ^0.3.9
+    '@destyler/hover-card': ^0.3.9
+    '@destyler/i18n': ^0.3.9
+    '@destyler/image': ^0.3.9
+    '@destyler/label': ^0.3.9
+    '@destyler/menu': ^0.3.9
+    '@destyler/navigation-menu': ^0.3.9
+    '@destyler/number-input': ^0.3.9
+    '@destyler/otp-input': ^0.3.9
+    '@destyler/pagination': ^0.3.9
+    '@destyler/popover': ^0.3.9
+    '@destyler/presence': ^0.3.9
+    '@destyler/progress': ^0.3.9
+    '@destyler/qr-code': ^0.3.9
+    '@destyler/radio': ^0.3.9
+    '@destyler/react': ^0.3.9
+    '@destyler/scroll-area': ^0.3.9
+    '@destyler/select': ^0.3.9
+    '@destyler/separator': ^0.3.9
+    '@destyler/signature': ^0.3.9
+    '@destyler/slider': ^0.3.9
+    '@destyler/splitter': ^0.3.9
+    '@destyler/steps': ^0.3.9
+    '@destyler/store': ^0.3.9
+    '@destyler/solid': ^0.3.9
+    '@destyler/svelte': ^0.3.9
+    '@destyler/switch': ^0.3.9
+    '@destyler/tabs': ^0.3.9
+    '@destyler/timer': ^0.3.9
+    '@destyler/toast': ^0.3.9
+    '@destyler/toggle': ^0.3.9
+    '@destyler/tooltip': ^0.3.9
+    '@destyler/tour': ^0.3.9
+    '@destyler/tree': ^0.3.9
+    '@destyler/types': ^0.3.9
+    '@destyler/utils': ^0.3.9
+    '@destyler/vue': ^0.3.9
+    '@destyler/xstate': ^0.3.9
   runtime:
     '@vitejs/devtools': ^0.7.6
     '@vitejs/plugin-react': ^6.1.2
